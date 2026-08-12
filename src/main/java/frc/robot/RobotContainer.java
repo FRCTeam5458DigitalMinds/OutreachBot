@@ -55,6 +55,7 @@ public class RobotContainer {
     // cancelling on release.
 
     m_driverController.rightTrigger().onTrue(m_shooter.regularShootCommand(95));
+    m_driverController.rightTrigger().onFalse(m_shooter.stopShootCommand());
     //m_driverController.leftTrigger().onTrue(m_shooter.randomShootCommand());
 
   }
