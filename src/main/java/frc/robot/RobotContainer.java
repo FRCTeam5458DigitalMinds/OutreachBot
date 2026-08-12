@@ -49,12 +49,13 @@ public class RobotContainer {
 
 
     m_drivetrain.setDefaultCommand(m_drivetrain.driveCommand(m_driverController));
+    //m_shooter.setDefaultCommand(m_shooter.stopShootCommand());
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
 
-    m_driverController.rightTrigger().onTrue(m_shooter.regularShootCommand(30));
-    m_driverController.leftTrigger().onTrue(m_shooter.randomShootCommand());
+    m_driverController.rightTrigger().onTrue(m_shooter.regularShootCommand(95));
+    //m_driverController.leftTrigger().onTrue(m_shooter.randomShootCommand());
 
   }
 

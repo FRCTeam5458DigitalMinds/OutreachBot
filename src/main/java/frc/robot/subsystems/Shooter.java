@@ -3,7 +3,9 @@ package frc.robot.subsystems;
 import java.util.Random;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -30,31 +32,41 @@ public class Shooter extends SubsystemBase{
         
         //TO DO: make one of the motors a follower and make it spin in reverse
 
-
+        rightShooterMotor.setControl(new Follower(leftShooterMotor.getDeviceID(), MotorAlignmentValue.Opposed));
 
     }
 
-    public Command regularShootCommand(int Speed){
-        return runOnce(() -> {
+    public Command regularShootCommand(double Speed){
+        return run(() -> {
             regularShoot(Speed);
         });
     }
     public Command randomShootCommand(){
-        return runOnce(() -> {
+        return run(() -> {
             randomShoot();
         });
     }
 
-    public void regularShoot(int Speed){
-       SmartDashboard.putNumber("Shooting Speed", Speed);
+    public Command stopShootCommand(){
+        return runOnce(() -> {
+            stopShoot();
+        });
     }
 
-    
+    public void regularShoot(double Speed){
+       Speed /= 100.; 
+       leftShooterMotor.set(Speed);
+    }
     
     public void randomShoot(){
        Random random = new Random();
        int Speed = random.nextInt(30, 61); 
-       SmartDashboard.putNumber("Shooting Speed", Speed);
+       Speed /= 100.; 
+       leftShooterMotor.set(Speed);
+    }
+
+    public void stopShoot(){
+        leftShooterMotor.set(0);
     }
 
 
