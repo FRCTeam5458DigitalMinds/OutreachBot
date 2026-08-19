@@ -39,11 +39,13 @@ public class Shooter extends SubsystemBase{
     public Command regularShootCommand(double Speed){
         return run(() -> {
             regularShoot(Speed);
+            SmartDashboard.putNumber("Shooter Speed", 0);
         });
     }
     public Command randomShootCommand(){
-        return run(() -> {
+        return runOnce(() -> {
             randomShoot();
+            
         });
     }
 
@@ -54,14 +56,15 @@ public class Shooter extends SubsystemBase{
     }
 
     public void regularShoot(double Speed){
-       Speed /= 100.; 
+       Speed /= 100.;
+       SmartDashboard.putNumber("Shooter Speed", Speed); 
        leftShooterMotor.set(Speed);
     }
     
     public void randomShoot(){
        Random random = new Random();
-       int Speed = random.nextInt(30, 61); 
-       Speed /= 100.; 
+       double Speed = random.nextDouble(.7, 0.91);
+       SmartDashboard.putNumber("Shooter Speed", Speed); 
        leftShooterMotor.set(Speed);
     }
 
